@@ -1,0 +1,22 @@
+2026-12-10T22:03:52.743+03:00 baseline HTTP 200, product=1, paid order=1 in history, request_id=checkout-smoke-9f8d975d35b94c0a8bc50552dcdf59ff
+backend_checkout_attempts_total{result="checkout_error"} 0
+backend_checkout_attempts_total{result="paid"} 1
+backend_checkout_attempts_total{result="payment_service_unavailable"} 0
+2026-12-10T22:03:52.788+03:00 injection committed, product=1 stock=24
+2026-12-10T22:03:52.850+03:00 control HTTP 200, product=3, paid order=2 in history, request_id=checkout-smoke-b64a4d2ed5d24ba2b59d9c48016beb18
+2026-12-10T22:03:52.856+03:00 health ok, recommendations_cb=closed, payment_cb=closed HTTP 200
+2026-12-10T22:03:52.872+03:00 catalog HTTP 200, product=1 stock=24
+2026-12-10T22:03:52.924+03:00 detected, exit=1, /api/orders: HTTP 500, request_id=checkout-smoke-e0d1d153a3ce489da1066e6c3cfc90fa
+2026-12-10T22:03:52.926+03:00 investigation started
+{"time":"2026-12-10T22:03:52.916832512+03:00","level":"ERROR","msg":"inventory.reserve failed","service":"backend","trace_id":"f7c00d5f684e4cfd12718d46e3d955f9","span_id":"a0f3d16baf03c69d","request_id":"checkout-smoke-e0d1d153a3ce489da1066e6c3cfc90fa","error":"ERROR: new row for relation \"products\" violates check constraint \"hw4_stock_floor\" (SQLSTATE 23514)"}
+backend_checkout_attempts_total{result="checkout_error"} 1
+backend_checkout_attempts_total{result="paid"} 2
+backend_checkout_attempts_total{result="payment_service_unavailable"} 0
+failed attempt orders=0, payments=0, stock=24
+2026-12-10T22:03:52.953+03:00 rollback started
+2026-12-10T22:03:52.993+03:00 rollback committed, constraint count=0
+2026-12-10T22:03:53.053+03:00 recovery HTTP 200, product=1, paid order=3 in history, request_id=checkout-smoke-696d9326788b4ad9967882766e00a949
+2026-12-10T22:03:53.114+03:00 recheck HTTP 200, product=1, paid order=4 in history, request_id=checkout-smoke-6da0fd61750a40d39112923864376816
+backend_checkout_attempts_total{result="checkout_error"} 1
+backend_checkout_attempts_total{result="paid"} 4
+backend_checkout_attempts_total{result="payment_service_unavailable"} 0
