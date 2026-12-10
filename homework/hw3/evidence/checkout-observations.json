@@ -1,0 +1,622 @@
+{
+  "metrics_query": "backend_checkout_attempts_total or backend_payment_circuit_breaker_state",
+  "checkout": [
+    {
+      "scenario": "paid",
+      "trace_id": "163e465c49df5a1743715ace95f75951",
+      "logs_query": "trace_id:=\"163e465c49df5a1743715ace95f75951\"",
+      "metrics_before": {
+        "time_utc": "2026-11-22T08:10:36Z",
+        "values": {
+          "backend_payment_circuit_breaker_state": 0,
+          "card_declined": 0,
+          "checkout_error": 0,
+          "invalid_request": 0,
+          "out_of_stock": 0,
+          "paid": 0,
+          "payment_service_unavailable": 0
+        }
+      },
+      "metrics_after": {
+        "time_utc": "2026-11-22T08:11:06Z",
+        "values": {
+          "backend_payment_circuit_breaker_state": 0,
+          "card_declined": 0,
+          "checkout_error": 0,
+          "invalid_request": 0,
+          "out_of_stock": 0,
+          "paid": 1,
+          "payment_service_unavailable": 0
+        }
+      },
+      "logs": [
+        {
+          "_time": "2026-11-22T08:10:51.133673238Z",
+          "service": "payment",
+          "level": "INFO",
+          "_msg": "payment_approved",
+          "trace_id": "163e465c49df5a1743715ace95f75951",
+          "span_id": "f6f70cea42fc741b",
+          "request_id": "unknown",
+          "payment_id": "pay_3004cb47"
+        },
+        {
+          "_time": "2026-11-22T08:10:51.133701733Z",
+          "service": "payment",
+          "level": "INFO",
+          "_msg": "POST /payments/charge -> 200 OK",
+          "trace_id": "163e465c49df5a1743715ace95f75951",
+          "span_id": "cad6c45fc74242a7",
+          "request_id": "unknown",
+          "status": "200"
+        },
+        {
+          "_time": "2026-11-22T08:10:51.134046138Z",
+          "service": "backend",
+          "level": "INFO",
+          "_msg": "checkout succeeded",
+          "trace_id": "163e465c49df5a1743715ace95f75951",
+          "span_id": "00f05172b0408b78",
+          "request_id": "2cfd1416e813a724971ddbc6550657bf",
+          "payment_id": "pay_3004cb47"
+        },
+        {
+          "_time": "2026-11-22T08:10:51.141929161Z",
+          "service": "backend",
+          "level": "INFO",
+          "_msg": "POST /api/orders -> 200 OK",
+          "trace_id": "163e465c49df5a1743715ace95f75951",
+          "span_id": "6fe7e15511810178",
+          "request_id": "2cfd1416e813a724971ddbc6550657bf",
+          "status": "200"
+        }
+      ],
+      "spans": [
+        {
+          "service": "frontend",
+          "name": "POST /api/orders",
+          "span_id": "MDvTbVQLv+o=",
+          "parent_span_id": "",
+          "start_ns": "1795335050598000000",
+          "end_ns": "1795335050628000000",
+          "status": {
+            "code": "STATUS_CODE_OK"
+          }
+        },
+        {
+          "service": "backend",
+          "name": "POST",
+          "span_id": "b+fhVRGBAXg=",
+          "parent_span_id": "MDvTbVQLv+o=",
+          "start_ns": "1795335051116828772",
+          "end_ns": "1795335051141823372",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "checkout.process",
+          "span_id": "APBRcrBAi3g=",
+          "parent_span_id": "b+fhVRGBAXg=",
+          "start_ns": "1795335051116876119",
+          "end_ns": "1795335051141757300",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "orders.price_items",
+          "span_id": "45LlLaBI9a8=",
+          "parent_span_id": "APBRcrBAi3g=",
+          "start_ns": "1795335051116938288",
+          "end_ns": "1795335051117649514",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "inventory.reserve",
+          "span_id": "GWG1rrEaymg=",
+          "parent_span_id": "APBRcrBAi3g=",
+          "start_ns": "1795335051117665334",
+          "end_ns": "1795335051125027101",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "payment.request",
+          "span_id": "RQlTj51nOwM=",
+          "parent_span_id": "APBRcrBAi3g=",
+          "start_ns": "1795335051125050862",
+          "end_ns": "1795335051133931798",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "HTTP POST",
+          "span_id": "4No1ovWdU0c=",
+          "parent_span_id": "RQlTj51nOwM=",
+          "start_ns": "1795335051125123151",
+          "end_ns": "1795335051133895033",
+          "status": {}
+        },
+        {
+          "service": "payment",
+          "name": "POST",
+          "span_id": "ytbEX8dCQqc=",
+          "parent_span_id": "4No1ovWdU0c=",
+          "start_ns": "1795335051125870477",
+          "end_ns": "1795335051133629915",
+          "status": {}
+        },
+        {
+          "service": "payment",
+          "name": "payment.charge",
+          "span_id": "9vcM6kL8dBs=",
+          "parent_span_id": "ytbEX8dCQqc=",
+          "start_ns": "1795335051125928177",
+          "end_ns": "1795335051133575608",
+          "status": {}
+        },
+        {
+          "service": "payment",
+          "name": "bank.authorize",
+          "span_id": "qnjIpr9JAlM=",
+          "parent_span_id": "9vcM6kL8dBs=",
+          "start_ns": "1795335051125972940",
+          "end_ns": "1795335051125973780",
+          "status": {}
+        },
+        {
+          "service": "payment",
+          "name": "payments.persist",
+          "span_id": "JRvo+Nl0MFs=",
+          "parent_span_id": "qnjIpr9JAlM=",
+          "start_ns": "1795335051125977405",
+          "end_ns": "1795335051133505383",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "orders.save",
+          "span_id": "qxF8c92l12Y=",
+          "parent_span_id": "APBRcrBAi3g=",
+          "start_ns": "1795335051133971541",
+          "end_ns": "1795335051141675040",
+          "status": {}
+        }
+      ]
+    },
+    {
+      "scenario": "paid_after_recovery",
+      "trace_id": "2a1092d035f6cad7e7e079965d0ae68a",
+      "logs_query": "trace_id:=\"2a1092d035f6cad7e7e079965d0ae68a\"",
+      "metrics_before": {
+        "time_utc": "2026-11-22T08:54:44Z",
+        "values": {
+          "backend_payment_circuit_breaker_state": 0,
+          "card_declined": 0,
+          "checkout_error": 0,
+          "invalid_request": 0,
+          "out_of_stock": 0,
+          "paid": 1,
+          "payment_service_unavailable": 1
+        }
+      },
+      "metrics_after": {
+        "time_utc": "2026-11-22T08:55:14Z",
+        "values": {
+          "backend_payment_circuit_breaker_state": 0,
+          "card_declined": 0,
+          "checkout_error": 0,
+          "invalid_request": 1,
+          "out_of_stock": 0,
+          "paid": 2,
+          "payment_service_unavailable": 1
+        }
+      },
+      "logs": [
+        {
+          "_time": "2026-11-22T08:54:59.324659984Z",
+          "service": "payment",
+          "level": "INFO",
+          "_msg": "payment_approved",
+          "trace_id": "2a1092d035f6cad7e7e079965d0ae68a",
+          "span_id": "b822bcec64f8e749",
+          "request_id": "unknown",
+          "payment_id": "pay_e25cad11"
+        },
+        {
+          "_time": "2026-11-22T08:54:59.32468527Z",
+          "service": "payment",
+          "level": "INFO",
+          "_msg": "POST /payments/charge -> 200 OK",
+          "trace_id": "2a1092d035f6cad7e7e079965d0ae68a",
+          "span_id": "be7191d3fa1f9d9c",
+          "request_id": "unknown",
+          "status": "200"
+        },
+        {
+          "_time": "2026-11-22T08:54:59.324870268Z",
+          "service": "backend",
+          "level": "INFO",
+          "_msg": "checkout succeeded",
+          "trace_id": "2a1092d035f6cad7e7e079965d0ae68a",
+          "span_id": "f45e171e48ab2506",
+          "request_id": "e02b13a830fd44dd2ee4647fdff3843e",
+          "payment_id": "pay_e25cad11"
+        },
+        {
+          "_time": "2026-11-22T08:54:59.32988281Z",
+          "service": "backend",
+          "level": "INFO",
+          "_msg": "POST /api/orders -> 200 OK",
+          "trace_id": "2a1092d035f6cad7e7e079965d0ae68a",
+          "span_id": "1088c25ac165b628",
+          "request_id": "e02b13a830fd44dd2ee4647fdff3843e",
+          "status": "200"
+        }
+      ],
+      "spans": [
+        {
+          "service": "frontend",
+          "name": "POST /api/orders",
+          "span_id": "DCGAaYLh+Lc=",
+          "parent_span_id": "",
+          "start_ns": "1795337698667000000",
+          "end_ns": "1795337698707000000",
+          "status": {
+            "code": "STATUS_CODE_OK"
+          }
+        },
+        {
+          "service": "backend",
+          "name": "POST",
+          "span_id": "EIjCWsFltig=",
+          "parent_span_id": "DCGAaYLh+Lc=",
+          "start_ns": "1795337699294932960",
+          "end_ns": "1795337699329822279",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "checkout.process",
+          "span_id": "9F4XHkirJQY=",
+          "parent_span_id": "EIjCWsFltig=",
+          "start_ns": "1795337699294994518",
+          "end_ns": "1795337699329783242",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "orders.price_items",
+          "span_id": "LYkI6z30UuQ=",
+          "parent_span_id": "9F4XHkirJQY=",
+          "start_ns": "1795337699295122978",
+          "end_ns": "1795337699296031072",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "inventory.reserve",
+          "span_id": "cfJ9Mu7SVnc=",
+          "parent_span_id": "9F4XHkirJQY=",
+          "start_ns": "1795337699296053718",
+          "end_ns": "1795337699312613616",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "payment.request",
+          "span_id": "SD0F2TKnlsg=",
+          "parent_span_id": "9F4XHkirJQY=",
+          "start_ns": "1795337699312632531",
+          "end_ns": "1795337699324774300",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "HTTP POST",
+          "span_id": "Ib2VZVtGO1o=",
+          "parent_span_id": "SD0F2TKnlsg=",
+          "start_ns": "1795337699312702437",
+          "end_ns": "1795337699324743235",
+          "status": {}
+        },
+        {
+          "service": "payment",
+          "name": "POST",
+          "span_id": "vnGR0/ofnZw=",
+          "parent_span_id": "Ib2VZVtGO1o=",
+          "start_ns": "1795337699313387552",
+          "end_ns": "1795337699324595520",
+          "status": {}
+        },
+        {
+          "service": "payment",
+          "name": "payment.charge",
+          "span_id": "uCK87GT450k=",
+          "parent_span_id": "vnGR0/ofnZw=",
+          "start_ns": "1795337699313444215",
+          "end_ns": "1795337699324561941",
+          "status": {}
+        },
+        {
+          "service": "payment",
+          "name": "bank.authorize",
+          "span_id": "YK1QZH9yX2M=",
+          "parent_span_id": "uCK87GT450k=",
+          "start_ns": "1795337699313485000",
+          "end_ns": "1795337699313486466",
+          "status": {}
+        },
+        {
+          "service": "payment",
+          "name": "payments.persist",
+          "span_id": "6OJ2BPTqtSU=",
+          "parent_span_id": "YK1QZH9yX2M=",
+          "start_ns": "1795337699313491553",
+          "end_ns": "1795337699324489087",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "orders.save",
+          "span_id": "+QzD1I7eOC8=",
+          "parent_span_id": "9F4XHkirJQY=",
+          "start_ns": "1795337699324799020",
+          "end_ns": "1795337699329748430",
+          "status": {}
+        }
+      ]
+    },
+    {
+      "scenario": "card_declined",
+      "trace_id": "785b51f618c8e4d7701e2acba463705f",
+      "logs_query": "trace_id:=\"785b51f618c8e4d7701e2acba463705f\"",
+      "metrics_before": {
+        "time_utc": "2026-11-22T09:22:34Z",
+        "values": {
+          "backend_payment_circuit_breaker_state": 0,
+          "card_declined": 0,
+          "checkout_error": 0,
+          "invalid_request": 1,
+          "out_of_stock": 0,
+          "paid": 2,
+          "payment_service_unavailable": 1
+        }
+      },
+      "metrics_after": {
+        "time_utc": "2026-11-22T09:23:04Z",
+        "values": {
+          "backend_payment_circuit_breaker_state": 0,
+          "card_declined": 1,
+          "checkout_error": 0,
+          "invalid_request": 1,
+          "out_of_stock": 0,
+          "paid": 2,
+          "payment_service_unavailable": 1
+        }
+      },
+      "logs": [
+        {
+          "_time": "2026-11-22T09:22:49.535358159Z",
+          "service": "payment",
+          "level": "WARN",
+          "_msg": "payment_bank_rejected",
+          "trace_id": "785b51f618c8e4d7701e2acba463705f",
+          "span_id": "cc957acdaa30ecb4",
+          "request_id": "unknown",
+          "payment_id": "pay_63d08a9f",
+          "status": "declined",
+          "reason": "card_declined",
+          "business_decline": "true"
+        },
+        {
+          "_time": "2026-11-22T09:22:49.540504776Z",
+          "service": "payment",
+          "level": "INFO",
+          "_msg": "POST /payments/charge -> 200 OK",
+          "trace_id": "785b51f618c8e4d7701e2acba463705f",
+          "span_id": "93999ebf8ba3fe09",
+          "request_id": "unknown",
+          "status": "200"
+        },
+        {
+          "_time": "2026-11-22T09:22:49.544007759Z",
+          "service": "backend",
+          "level": "WARN",
+          "_msg": "checkout failed: card declined",
+          "trace_id": "785b51f618c8e4d7701e2acba463705f",
+          "span_id": "fee8e3862710e644",
+          "request_id": "3147ccb3f999da363445188db7fdbbb6",
+          "reason": "card_declined"
+        },
+        {
+          "_time": "2026-11-22T09:22:49.545977562Z",
+          "service": "backend",
+          "level": "ERROR",
+          "_msg": "POST /api/orders -> 402 Payment Required",
+          "trace_id": "785b51f618c8e4d7701e2acba463705f",
+          "span_id": "aadb302d7a3344ce",
+          "request_id": "3147ccb3f999da363445188db7fdbbb6",
+          "status": "402"
+        }
+      ],
+      "spans": [
+        {
+          "service": "frontend",
+          "name": "POST /api/orders",
+          "span_id": "x1f2C9bc5Cc=",
+          "parent_span_id": "",
+          "start_ns": "1795339369375000000",
+          "end_ns": "1795339369409000000",
+          "status": {
+            "code": "STATUS_CODE_OK"
+          }
+        },
+        {
+          "service": "backend",
+          "name": "POST",
+          "span_id": "qtswLXozRM4=",
+          "parent_span_id": "x1f2C9bc5Cc=",
+          "start_ns": "1795339369517261214",
+          "end_ns": "1795339369545880844",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "checkout.process",
+          "span_id": "/ujjhicQ5kQ=",
+          "parent_span_id": "qtswLXozRM4=",
+          "start_ns": "1795339369517359869",
+          "end_ns": "1795339369545844876",
+          "status": {
+            "message": "checkout: card_declined",
+            "code": "STATUS_CODE_ERROR"
+          }
+        },
+        {
+          "service": "backend",
+          "name": "orders.price_items",
+          "span_id": "TX1ymlahTOQ=",
+          "parent_span_id": "/ujjhicQ5kQ=",
+          "start_ns": "1795339369517413471",
+          "end_ns": "1795339369518184838",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "inventory.reserve",
+          "span_id": "ouVsMZq/esU=",
+          "parent_span_id": "/ujjhicQ5kQ=",
+          "start_ns": "1795339369518206024",
+          "end_ns": "1795339369533865672",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "payment.request",
+          "span_id": "c/OYBh7YqP4=",
+          "parent_span_id": "/ujjhicQ5kQ=",
+          "start_ns": "1795339369533883661",
+          "end_ns": "1795339369541265444",
+          "status": {}
+        },
+        {
+          "service": "backend",
+          "name": "HTTP POST",
+          "span_id": "JCmpaU06XEQ=",
+          "parent_span_id": "c/OYBh7YqP4=",
+          "start_ns": "1795339369533920146",
+          "end_ns": "1795339369540627889",
+          "status": {}
+        },
+        {
+          "service": "payment",
+          "name": "POST",
+          "span_id": "k5mev4uj/gk=",
+          "parent_span_id": "JCmpaU06XEQ=",
+          "start_ns": "1795339369534681181",
+          "end_ns": "1795339369540437634",
+          "status": {}
+        },
+        {
+          "service": "payment",
+          "name": "payment.charge",
+          "span_id": "zJV6zaow7LQ=",
+          "parent_span_id": "k5mev4uj/gk=",
+          "start_ns": "1795339369534738355",
+          "end_ns": "1795339369540367187",
+          "status": {
+            "message": "bank: card_declined",
+            "code": "STATUS_CODE_ERROR"
+          }
+        },
+        {
+          "service": "payment",
+          "name": "bank.authorize",
+          "span_id": "9qADYpaG8mE=",
+          "parent_span_id": "zJV6zaow7LQ=",
+          "start_ns": "1795339369535176541",
+          "end_ns": "1795339369535212572",
+          "status": {
+            "message": "chaos: card_declined",
+            "code": "STATUS_CODE_ERROR"
+          }
+        },
+        {
+          "service": "backend",
+          "name": "orders.save",
+          "span_id": "pYYuD5RDZIQ=",
+          "parent_span_id": "/ujjhicQ5kQ=",
+          "start_ns": "1795339369543943272",
+          "end_ns": "1795339369545799904",
+          "status": {}
+        }
+      ]
+    }
+  ],
+  "card_decline_alert_test": {
+    "metrics_during_test": {
+      "query": "sum by (result) (increase(backend_checkout_attempts_total[2m])) or backend_payment_circuit_breaker_state",
+      "time_utc": "2026-11-22T12:04:30Z",
+      "values": {
+        "card_declined": "6",
+        "checkout_error": "0",
+        "invalid_request": "0",
+        "out_of_stock": "0",
+        "paid": "0",
+        "payment_service_unavailable": "0",
+        "backend_payment_circuit_breaker_state": "0"
+      }
+    },
+    "checkout_events": [
+      {
+        "_time": "2026-11-22T12:04:01.715413189Z",
+        "_msg": "checkout failed: card declined",
+        "trace_id": "2a453cc83430f5278bd93fa81ac40621",
+        "request_id": "3d84aaf5230a489d0a4d345a97cffb6f",
+        "reason": "card_declined"
+      },
+      {
+        "_time": "2026-11-22T12:04:03.890564387Z",
+        "_msg": "checkout failed: card declined",
+        "trace_id": "cfb079ed8c23d846be9cdaaf654cfeba",
+        "request_id": "8ec78c6372887fa8dc61753d15eeefe4",
+        "reason": "card_declined"
+      },
+      {
+        "_time": "2026-11-22T12:04:06.655016146Z",
+        "_msg": "checkout failed: card declined",
+        "trace_id": "5438bfde08dcafd36ebc145aebf59792",
+        "request_id": "431531d546f1e5c73205e8e6b6c2c11c",
+        "reason": "card_declined"
+      },
+      {
+        "_time": "2026-11-22T12:04:10.010715117Z",
+        "_msg": "checkout failed: card declined",
+        "trace_id": "19c19d8b3cc9c0fa4560d30cc9225cf2",
+        "request_id": "2b761b6e7910f7250646587b191dd2d9",
+        "reason": "card_declined"
+      },
+      {
+        "_time": "2026-11-22T12:04:12.598571604Z",
+        "_msg": "checkout failed: card declined",
+        "trace_id": "bf48169200534f80ee4ceabe4f7fe355",
+        "request_id": "c631e8cec65aadab64d08ddbbb5281f7",
+        "reason": "card_declined"
+      },
+      {
+        "_time": "2026-11-22T12:04:15.018030905Z",
+        "_msg": "checkout failed: card declined",
+        "trace_id": "7f2fe90bf57673f6bc6a8ec16060b391",
+        "request_id": "6d00aa294288b5ac27a521bed1efccbd",
+        "reason": "card_declined"
+      },
+      {
+        "_time": "2026-11-22T12:06:45.64938547Z",
+        "_msg": "checkout succeeded",
+        "trace_id": "fb86b3e2c9535cf321c1d4bdbcafa8d5",
+        "request_id": "01b074553676e9a81c9f8907b081133f"
+      }
+    ]
+  }
+}
