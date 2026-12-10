@@ -1,0 +1,52 @@
+{
+  "group": "checkout",
+  "evaluation_interval_seconds": 5,
+  "attempts_last_two_minutes": {
+    "query": "sum(increase(backend_checkout_attempts_total[2m]))",
+    "value": [
+      1795344579,
+      "0"
+    ]
+  },
+  "rules": [
+    {
+      "name": "CheckoutPaymentsFailing",
+      "state": "inactive",
+      "health": "ok",
+      "lastEvaluation": "2026-11-22T10:49:39.310530579Z",
+      "query": "(\n  sum(rate(backend_checkout_attempts_total{result=\"payment_service_unavailable\"}[1m]))\n  /\n  clamp_min(sum(rate(backend_checkout_attempts_total[1m])), 1e-9)\n) > 0.5\nand on() sum(increase(backend_checkout_attempts_total[1m])) >= 3\n",
+      "duration": 10,
+      "labels": {
+        "service": "backend",
+        "severity": "critical"
+      },
+      "lastSamples": 0
+    },
+    {
+      "name": "CheckoutZeroPurchases",
+      "state": "inactive",
+      "health": "ok",
+      "lastEvaluation": "2026-11-22T10:49:39.31147339Z",
+      "query": "sum(increase(backend_checkout_attempts_total{result=\"paid\"}[2m])) == 0\nand on() sum(increase(backend_checkout_attempts_total{result!=\"invalid_request\"}[2m])) >= 3\n",
+      "duration": 0,
+      "labels": {
+        "service": "backend",
+        "severity": "critical"
+      },
+      "lastSamples": 0
+    },
+    {
+      "name": "CheckoutCardDeclinesHigh",
+      "state": "inactive",
+      "health": "ok",
+      "lastEvaluation": "2026-11-22T10:49:39.311854025Z",
+      "query": "(\n  sum(rate(backend_checkout_attempts_total{result=\"card_declined\"}[2m]))\n  /\n  clamp_min(sum(rate(backend_checkout_attempts_total[2m])), 1e-9)\n) > 0.7\nand on() sum(increase(backend_checkout_attempts_total{result=\"card_declined\"}[2m])) >= 5\n",
+      "duration": 30,
+      "labels": {
+        "service": "backend",
+        "severity": "warning"
+      },
+      "lastSamples": 0
+    }
+  ]
+}

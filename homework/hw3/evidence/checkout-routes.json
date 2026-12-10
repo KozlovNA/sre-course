@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-11-22T11:54:32.211502+00:00",
+  "source": "amtool config routes test against the running Alertmanager",
+  "results": [
+    {
+      "labels": {
+        "alertname": "CheckoutPaymentsFailing",
+        "severity": "critical",
+        "service": "backend"
+      },
+      "receiver": "oncall-webhook"
+    },
+    {
+      "labels": {
+        "alertname": "CheckoutZeroPurchases",
+        "severity": "critical",
+        "service": "backend"
+      },
+      "receiver": "oncall-webhook"
+    },
+    {
+      "labels": {
+        "alertname": "CheckoutCardDeclinesHigh",
+        "severity": "warning",
+        "service": "backend"
+      },
+      "receiver": "ticket-webhook"
+    }
+  ]
+}
