@@ -48,7 +48,7 @@ done
 export PGOPTIONS='-c lock_timeout=1500 -c statement_timeout=3000'
 timeout 60s bash -eu <<'CHECK'
 db() { psql -X -v ON_ERROR_STOP=1 "$@"; }
-smoke() { python3 homework/hw5/checkout-smoke.py --port 18081 "$1"; }
+smoke() { python3 homework/hw4/checkout-smoke.py --port 18081 "$1"; }
 restore() { db -qc 'ALTER TABLE products DROP CONSTRAINT IF EXISTS hw4_stock_floor'; }
 smoke 1
 stock=$(db -Atc 'SELECT stock FROM products WHERE id=1')
@@ -71,4 +71,4 @@ printf 'Логи в %s\n' "$tmp"
 )
 ```
 
-Для поиска причины найди `request_id` из HTTP 500 в `backend.log`. В штатном стенде с gateway проверка запускается командой `python3 homework/hw5/checkout-smoke.py 1`. [Постмортем](../../postmortem/2026-12-10-checkout-stock.md)
+Для поиска причины найди `request_id` из HTTP 500 в `backend.log`. В штатном стенде с gateway проверка запускается командой `python3 homework/hw4/checkout-smoke.py 1`. [Постмортем](../../postmortem/2026-12-10-checkout-stock.md)
